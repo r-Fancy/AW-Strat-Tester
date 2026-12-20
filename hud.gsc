@@ -1,4 +1,3 @@
-#include common_scripts\utility;
 #include maps\mp\gametypes\_hud_util;
 #include maps\mp\zombies\zombies_spawn_manager;
 #include maps\mp\gametypes\zombies;
@@ -8,10 +7,6 @@
 main()
 {
     replaceFunc(::mutatorexploder_explode, ::custom_mutatorexploder_explode);
-    create_dvar("zombie_hud", 0);
-    create_dvar("velocity_hud", 0);
-    create_dvar("zone_hud", 0);
-    create_dvar("sph_hud", 0);
 }
 
 custom_mutatorexploder_explode( var_0, var_1, var_2 )

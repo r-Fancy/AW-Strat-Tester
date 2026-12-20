@@ -1,10 +1,5 @@
 #include maps\mp\gametypes\zombies;
 
-main()
-{
-    setdvar("g_useholdtime", 0);
-}
-
 init()
 {
     level thread on_player_connect();

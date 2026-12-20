@@ -1,16 +1,5 @@
-#include common_scripts\utility;
 #include maps\mp\zombies\_terminals;
 #include maps\mp\zombies\killstreaks\_zombie_killstreaks;
-
-main()
-{
-    create_dvar("loadout", 1);
-    create_dvar("weapons", "mp11 rhino");
-    create_dvar("lvl", 15);
-    create_dvar("lethal", "contact");
-    create_dvar("tactical", "distraction");
-    create_dvar("killstreak", "camouflage");
-}
 
 initKillstreakDatabase()
 {

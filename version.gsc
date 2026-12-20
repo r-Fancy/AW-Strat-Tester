@@ -27,6 +27,6 @@ create_strat_tester_hud()
 
     hud = self createfontstring("default", 1.4);
     hud setpoint("TOPRIGHT", "TOPRIGHT", -10, 10);
-    hud.label = &"Strat Tester\nv.1.2.9";
+    hud.label = &"Strat Tester\nv.1.3.0";
     hud.sort = 1000;
 }

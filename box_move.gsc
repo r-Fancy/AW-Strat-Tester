@@ -1,10 +1,8 @@
 #include maps\mp\zombies\_wall_buys;
-#include common_scripts\utility;
 
 main()
 {
 	replacefunc(::watchmagicboxtrigger, ::custom_watchmagicboxtrigger);
-    create_dvar("move_box", 0);
 }
 
 custom_watchmagicboxtrigger( var_0, var_1 )

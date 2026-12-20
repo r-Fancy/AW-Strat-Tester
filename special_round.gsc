@@ -1,10 +1,8 @@
 #include maps\mp\zombies\_util;
-#include common_scripts\utility;
 
 main()
 {
     replaceFunc(::isspecialround, ::custom_isspecialround);
-    create_dvar("special_round", 0);
 }
 
 custom_isspecialround(var_0)

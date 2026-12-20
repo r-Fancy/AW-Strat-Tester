@@ -1,10 +1,5 @@
 #include common_scripts\utility;
 
-main()
-{
-    create_dvar("round", 64);
-}
-
 init()
 {
     level thread override_round();

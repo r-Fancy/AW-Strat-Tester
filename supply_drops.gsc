@@ -1,10 +1,8 @@
 #include maps\mp\zombies\killstreaks\_zombie_killstreaks;
-#include common_scripts\utility;
 
 main()
 {
     replacefunc(::roundlogic, ::custom_roundlogic);
-    create_dvar("supply_drops", 0);
 }
 
 init()

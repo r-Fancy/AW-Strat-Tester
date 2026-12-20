@@ -1,11 +1,4 @@
 #include maps\mp\gametypes\zombies;
-#include common_scripts\utility;
-
-main()
-{
-    create_dvar("drop_type", "ammo");
-    create_dvar("drop_request", 0);
-}
 
 init()
 {

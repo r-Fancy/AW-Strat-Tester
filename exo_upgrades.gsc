@@ -1,10 +1,4 @@
-#include common_scripts\utility;
 #include maps\mp\zombies\_terminals;
-
-main()
-{
-    create_dvar("perks", 1);
-}
 
 init()
 {
@@ -26,6 +20,9 @@ setup_player_perks()
 {
     self endon("disconnect");
     level endon("game_ended");
+
+    if (!isdefined(self.perk_spawn_id))
+        self.perk_spawn_id = 0;
 
     self thread perks_on_revive();
 
@@ -61,18 +58,33 @@ give_perks_after_delay(delay, spawn_id)
     if (self.perk_spawn_id != spawn_id || !isalive(self))
         return;
 
-    if (!getDvarInt("perks"))
-        return;
-
     map = level.getMapName;
 
-    perkterminalgive(self, "exo_suit");
-    perkterminalgive(self, "exo_revive");
-    perkterminalgive(self, "exo_stabilizer");
-    perkterminalgive(self, "exo_slam");
-    perkterminalgive(self, "specialty_fastreload");
-    perkterminalgive(self, "exo_health");
+    give_perk_if_enabled("exo_suit");
+    give_perk_if_enabled("exo_revive");
+    give_perk_if_enabled("exo_stabilizer");
+    give_perk_if_enabled("exo_slam");
+    give_perk_if_enabled("specialty_fastreload");
+    give_perk_if_enabled("exo_health");
 
     if (map == "mp_zombie_ark" || map == "mp_zombie_h2o")
-        perkterminalgive(self, "exo_tacticalArmor");
+        give_perk_if_enabled("exo_tacticalArmor");
+}
+
+// Gives one perk if "perks" is 1 (all perks on), or if its own dvar is 1.
+// Otherwise it does nothing.
+give_perk_if_enabled(perk)
+{
+    if (!perk_enabled(perk))
+        return;
+
+    perkterminalgive(self, perk);
+}
+
+perk_enabled(perk)
+{
+    if (getDvarInt("perks") == 1)
+        return true;
+
+    return getDvarInt(perk) == 1;
 }

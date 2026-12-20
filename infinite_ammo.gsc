@@ -1,10 +1,3 @@
-#include common_scripts\utility;
-
-main()
-{
-    create_dvar("infinite_ammo", 0);
-}
-
 init()
 {
     level thread on_player_connect();

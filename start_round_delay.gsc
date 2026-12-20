@@ -1,10 +1,4 @@
-#include common_scripts\utility;
 #include maps\mp\zombies\_util;
-
-main()
-{
-    create_dvar("delay", 30);
-}
 
 init()
 {
